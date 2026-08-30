@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚗 سيارتي الجزائر</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#f0f2f5;padding-bottom:80px}
+header{background:linear-gradient(135deg,#0d3b66,#1d7ac2);color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:100}
+header h1{font-size:1.4em}header p{font-size:.85em;opacity:.9}
+.container{max-width:1100px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{color:#0d3b66;margin-bottom:12px;font-size:1.15em}
+label{font-weight:bold;font-size:.9em;display:block;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:8px;font-size:1em;background:#fafafa}
+input:focus,select:focus{outline:none;border-color:#1d7ac2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-size:1.05em;font-weight:bold;cursor:pointer;margin-top:10px}
+.btn-green{background:#28a745;color:#fff}.btn-blue{background:#1d7ac2;color:#fff}
+.hide{display:none}
+.recorder{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:2px dashed #ff9800;border-radius:12px;padding:15px;text-align:center;margin-top:12px}
+.rec-btn{background:#dc3545;color:#fff;border:none;border-radius:50px;padding:14px 28px;font-size:1.05em;font-weight:bold;cursor:pointer;margin:8px 0}
+.rec-btn.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.rec-time{font-size:1.3em;font-weight:bold;color:#c0392b}
+audio{width:100%;margin-top:8px}
+.img-uploader{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border:2px dashed #1d7ac2;border-radius:12px;padding:15px;text-align:center;margin-top:12px}
+.img-previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.img-thumb{position:relative;width:90px;height:90px;border-radius:10px;overflow:hidden}
+.img-thumb img{width:100%;height:100%;object-fit:cover}
+.img-thumb button{position:absolute;top:2px;left:2px;background:rgba(220,53,69,.9);color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.75em}
+.ads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:15px}
+.ad{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1);transition:.2s}
+.ad:hover{transform:translateY(-4px)}
+.ad-body{padding:15px}
+.ad h3{color:#0d3b66}
+.price{color:#28a745;font-size:1.35em;font-weight:bold;margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{background:#eaf2f8;color:#0d3b66;padding:4px 10px;border-radius:15px;font-size:.8em}
+.desc{font-size:.88em;color:#555;background:#f8f9fa;padding:8px;border-radius:8px;margin:6px 0}
+.call{display:block;text-align:center;background:#28a745;color:#fff;text-decoration:none;padding:11px;border-radius:8px;font-weight:bold;margin-top:8px}
+.gal-main{position:relative;height:200px;cursor:pointer;background:#e8eef4}
+.gal-main img{width:100%;height:100%;object-fit:cover}
+.gal-count{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.7);color:#fff;padding:3px 10px;border-radius:15px;font-size:.8em}
+.no-img{display:flex;align-items:center;justify-content:center;height:200px;font-size:3em;background:#e8eef4}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:none;align-items:center;justify-content:center;flex-direction:column}
+.lightbox.show{display:flex}
+.lightbox img{max-width:95vw;max-height:80vh;border-radius:8px}
+.lb-btns{display:flex;gap:20px;margin-top:15px}
+.lb-btns button{background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:10px;padding:12px 25px;font-size:1.3em;cursor:pointer}
+.lb-close{position:absolute;top:15px;left:15px;background:rgba(220,53,69,.9);color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:1.2em;cursor:pointer}
+nav{position:fixed;bottom:0;width:100%;background:#fff;display:flex;box-shadow:0 -2px 10px rgba(0,0,0,.15);z-index:100}
+nav button{flex:1;padding:12px;background:none;border:none;font-size:.95em;cursor:pointer;color:#666;font-weight:bold}
+nav button.active{color:#1d7ac2;border-top:3px solid #1d7ac2}
+.empty{text-align:center;color:#999;padding:40px;grid-column:1/-1}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>🚗 سيارتي الجزائر</h1><p>صور + وصف صوتي — منصة وطنية للمركبات المستعملة</p></header>
+
+<div class="container">
+
+<div id="pageHome">
+  <div class="card">
+    <input type="text" id="q" placeholder="🔍 ابحث بالماركة أو الموديل..." oninput="load()">
+    <div class="grid" style="margin-top:10px">
+      <select id="fW" onchange="load()"><option value="">📍 كل الولايات</option></select>
+      <select id="fP" onchange="load()">
+        <option value="">💰 كل الأسعار</option>
+        <option value="500000">أقل من 500 ألف دج</option>
+        <option value="1000000">أقل من مليون دج</option>
+        <option value="2000000">أقل من 2 مليون دج</option>
+        <option value="3000000">أقل من 3 مليون دج</option>
+      </select>
+    </div>
+  </div>
+  <div class="ads-grid" id="ads"></div>
+</div>
+
+<div id="pageAdd" class="hide">
+  <div class="card">
+    <h2>📋 أضف إعلانك — سيراه كل الجزائر</h2>
+    <label>الماركة *</label><select id="marque"></select>
+    <label>الموديل *</label><input id="modele" placeholder="مثال: Clio 4">
+    <div class="grid">
+      <div><label>السنة *</label><select id="annee"></select></div>
+      <div><label>السعر (دج) *</label><input id="prix" type="number" placeholder="1500000"></div>
+      <div><label>الولاية *</label><select id="wilaya"></select></div>
+      <div><label>الكيلومتراج *</label><input id="km" type="number" placeholder="120000"></div>
+      <div><label>الوقود</label><select id="fuel"><option>بنزين</option><option>ديزل</option><option>غاز / بنزين</option><option>هجين</option><option>كهربائي</option></select></div>
+      <div><label>علبة السرعة</label><select id="boite"><option>يدوية</option><option>أوتوماتيك</option></select></div>
+    </div>
+    <label>رقم الهاتف *</label><input id="tel" type="tel" placeholder="05/06/07 xx xx xx xx">
+
+    <div class="img-uploader">
+      <h2>📸 صور المركبة (حتى 6 صور)</h2>
+      <p style="font-size:.85em;margin:5px 0">صوّر من الأمام، الخلف، الجوانب، الداخل والمحرك</p>
+      <label class="btn btn-blue" style="display:inline-block;width:auto;padding:10px 25px">
+        📷 اختر الصور
+        <input type="file" id="imgInput" accept="image/*" multiple hidden onchange="addImages(this)">
+      </label>
+      <div class="img-previews" id="imgPreviews"></div>
+    </div>
+
+    <div class="recorder">
+      <h2>🎤 وصف صوتي لحالة المركبة</h2>
+      <p style="font-size:.85em">اشرح: المحرك، الدهان، الحوادث، الوثائق...</p>
+      <div class="rec-time" id="recTime">00:00</div>
+      <button class="rec-btn" id="recBtn" onclick="toggleRec()">🎙️ ابدأ التسجيل</button>
+      <audio id="prev" controls></audio>
+    </div>
+
+    <label>ملاحظات مكتوبة (اختياري)</label>
+    <textarea id="desc" rows="2"></textarea>
+    <button class="btn btn-green" onclick="save()">✅ نشر الإعلان</button>
+  </div>
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLb()">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <img id="lbImg" src="">
+  <div class="lb-btns">
+    <button onclick="lbNav(1)">➡️ التالي</button>
+    <button onclick="lbNav(-1)">⬅️ السابق</button>
+  </div>
+</div>
+
+<nav>
+  <button class="active" onclick="go('Home',this)">🏠 الرئيسية</button>
+  <button onclick="go('Add',this)">➕ إضافة</button>
+</nav>
+
+<script>
+const MARQUES=["Renault","Peugeot","Volkswagen","Dacia","Hyundai","Kia","Fiat","Chevrolet","Seat","Skoda","Toyota","Mercedes","BMW","Audi","أخرى"];
+const WILAYAS=["01 أدرار","02 الشلف","03 الأغواط","04 أم البواقي","05 باتنة","06 بجاية","07 بسكرة","08 بشار","09 البليدة","10 البويرة","11 تمنراست","12 تبسة","13 تلمسان","14 تيارت","15 تيزي وزو","16 الجزائر","17 الجلفة","18 جيجل","19 سطيف","20 سعيدة","21 سكيكدة","22 سيدي بلعباس","23 عنابة","24 قالمة","25 قسنطينة","26 المدية","27 مستغانم","28 المسيلة","29 معسكر","30 ورقلة","31 وهران","32 البيض","33 إليزي","34 برج بوعريريج","35 بومرداس","36 الطارف","37 تندوف","38 تيسمسيلت","39 الوادي","40 خنشلة","41 سوق أهراس","42 تيبازة","43 ميلة","44 عين الدفلى","45 النعامة","46 عين تموشنت","47 غرداية","48 غليزان"];
+
+const $=id=>document.getElementById(id);
+MARQUES.forEach(m=>(′marque′).innerHTML+=‘<option>('marque').innerHTML+=`<option>(′marque′).innerHTML+=‘<option>{m}</option>`);
+WILAYAS.forEach(w=>{(′wilaya′).innerHTML+=‘<option>('wilaya').innerHTML+=`<option>(′wilaya′).innerHTML+=‘<option>{w}</option>`;(′fW′).innerHTML+=‘<option>('fW').innerHTML+=`<option>(′fW′).innerHTML+=‘<option>{w}</option>`});
+for(let y=new Date().getFullYear();y>=1990;y--)(′annee′).innerHTML+=‘<option>('annee').innerHTML+=`<option>(′annee′).innerHTML+=‘<option>{y}</option>`;
+
+function go(p,btn){['Home','Add'].forEach(x=>(′page′+x).classList.add(′hide′));('page'+x).classList.add('hide'));(′page′+x).classList.add(′hide′));('page'+p).classList.remove('hide');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(p=='Home')load()}
+
+let images=[];
+function addImages(input){
+  const files=[...input.files];
+  for(const f of files){
+    if(images.length>=6){alert('⚠️ الحد الأقصى 6 صور');break}
+    if(f.size>5*1024*1024){alert('⚠️ الصورة كبيرة جداً: '+f.name);continue}
+    const r=new FileReader();
+    r.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        const cv=document.createElement('canvas');
+        const max=900;
+        let w=img.width,h=img.height;
+        if(w>max||h>max){const s=max/Math.max(w,h);w*=s;h*=s}
+        cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        images.push(cv.toDataURL('image/jpeg',0.75));
+        renderThumbs();
+      };
+      img.src=e.target.result;
+    };
+    r.readAsDataURL(f);
+  }
+  input.value='';
+}
+function renderThumbs(){
+  $('imgPreviews').innerHTML=images.map((src,i)=>
+    `<div class="img-thumb"><img src="src"><buttononclick="images.splice({src}"><button onclick="images.splice(src"><buttononclick="images.splice({i},1);renderThumbs()">✕</button></div>`).join('');
+}
+
+let mr,chunks=[],blob=null,timer,t=0,rec=false;
+async function toggleRec(){
+  if(!rec){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      mr=new MediaRecorder(stream);chunks=[];
+      mr.ondataavailable=e=>chunks.push(e.data);
+      mr.onstop=()=>{blob=new Blob(chunks,{type:'audio/webm'});$('prev').src=URL.createObjectURL(blob);stream.getTracks().forEach(x=>x.stop())};
+      mr.start();rec=true;t=0;
+      (′recBtn′).textContent=′⏹®إيقاف′;('recBtn').textContent='⏹️ إيقاف';(′recBtn′).textContent=′⏹R◯إيقاف′;('recBtn').classList.add('on');
+      timer=setInterval(()=>{t++;$('recTime').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');if(t>=120)toggleRec()},1000);
+    }catch(e){alert('⚠️ اسمح بالوصول للميكروفون')}
+  }else{
+    mr.stop();clearInterval(timer);rec=false;
+    (′recBtn′).textContent=′🎙®إعادةالتسجيل′;('recBtn').textContent='🎙️ إعادة التسجيل';(′recBtn′).textContent=′🎙R◯إعادةالتسجيل′;('recBtn').classList.remove('on');
+  }
+}
+
+function save(){
+  const g=id=>$(id).value;
+  if(!g('modele')||!g('prix')||!g('km')||!g('tel')){alert('⚠️ أكمل الحقول الإجبارية *');return}
+  if(!images.length&&!confirm('لم تضف صوراً. النشر بدون صور؟'))return;
+  const send=audio=>{
+    fetch('/api/add',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({marque:g('marque'),modele:g('modele'),annee:g('annee'),prix:g('prix'),
+        wilaya:g('wilaya'),km:g('km'),fuel:g('fuel'),boite:g('boite'),tel:g('tel'),
+        desc:g('desc'),audio,images})})
+    .then(r=>r.json()).then(()=>{
+      blob=null;images=[];renderThumbs();
+      (′prev′).removeAttribute(′src′);('prev').removeAttribute('src');(′prev′).removeAttribute(′src′);('recTime').textContent='00:00';
+      $('recBtn').textContent='🎙️ ابدأ التسجيل';
+      ['modele','prix','km','tel','desc'].forEach(i=>$(i).value='');
+      alert('✅ تم نشر إعلانك — سيراه كل الجزائر!');go('Home',document.querySelector('nav button'));});
+  };
+  if(blob){const r=new FileReader();r.onload=()=>send(r.result);r.readAsDataURL(blob)}
+  else send(null);
+}
+
+const fmt=p=>new Intl.NumberFormat('fr-DZ').format(p)+' دج';
+function card(c,idx){
+  const imgs=c.images||[];
+  const main=imgs.length
+    ?`<div class="gal-main" onclick="openLb(idx,0)"><imgsrc="/static/{idx},0)"><img src="/static/idx,0)"><imgsrc="/static/{imgs[0]}" loading="lazy">{imgs.length>1?`<span class="gal-count">📷{imgs.length} صور</span>`:''}</div>`
+    :`<div class="no-img">🚗</div>`;
+  return `<div class="ad">${main}<div class="ad-body">
+  <h3>c.marque{c.marque}c.marque{c.modele}</h3>
+  <div class="price">${fmt(c.prix)}</div>
+  <div class="tags">
+    <span class="tag">📅 c.annee</span><spanclass="tag">📍{c.annee}</span><span class="tag">📍c.annee</span><spanclass="tag">📍{c.wilaya}</span>
+    <span class="tag">🛣️ ${new Intl.NumberFormat('fr').format(c.km)} كم</span>
+    <span class="tag">⛽ c.fuel</span><spanclass="tag">⚙®{c.fuel}</span><span class="tag">⚙️c.fuel</span><spanclass="tag">⚙R◯{c.boite}</span></div>
+  {c.desc?`<div class="desc">📝{c.desc}</div>`:''}
+  {c.audio?`<div style="font-weight:bold;color:#c0392b;font-size:.85em">🎤 وصف صوتي للحالة:</div><audio controls src="/static/{c.audio}"></audio>`:''}
+  <a class="call" href="tel:c.tel">📞اتصلبالبائع:{c.tel}">📞 اتصل بالبائع:c.tel">📞اتصلبالبائع:{c.tel}</a>
+  </div></div>`;
+}
+
+let lbList=[],lbIdx=0,allCars=[];
+function openLb(adIdx,imgIdx){
+  lbList=allCars[adIdx].images.map(i=>'/static/'+i);
+  lbIdx=imgIdx;
+  $('lbImg').src=lbList[lbIdx];
+  $('lightbox').classList.add('show');
+}
+function closeLb(){$('lightbox').classList.remove('show')}
+function lbNav(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;$('lbImg').src=lbList[lbIdx]}
+
+function load(){
+  const q=(′q′).value,w=('q').value,w=(′q′).value,w=('fW').value,p=$('fP').value;
+  fetch(`/api/cars?q={encodeURIComponent(q)}&wilaya={encodeURIComponent(w)}&prix=${p}`)
+  .then(r=>r.json()).then(list=>{
+    allCars=list;
+    $('ads').innerHTML=list.length?list.map(card).join('')
+    :'<div class="empty">🚗 لا توجد إعلانات مطابقة — كن أول من ينشر!</div>';});
+}
+load();
+</script>
+</body>
+</html>
